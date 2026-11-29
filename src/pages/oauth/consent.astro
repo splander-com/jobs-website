@@ -8,8 +8,14 @@
 // what the app is asking for, and sends the Allow / Deny decision back to
 // Supabase, which answers with the URL to return the user to the app.
 //
-// noindex and out of the sitemap (astro.config.mjs). Copy below is UNAPPROVED
-// until Yoni signs it off.
+// noindex and out of the sitemap (astro.config.mjs). The "It will be able to"
+// list and the disconnect line are approved copy OC3–OC4 (jobs repo,
+// docs/AGENT-OAUTH-PLAN.md §7, EN + HE, shown in Hebrew when the browser's
+// language is Hebrew); the rest of the page is English only for now.
+//
+// The list says what the grant really allows: Supabase has no custom scopes,
+// so an OAuth token acts as the user in Splander Jobs (under RLS) whatever
+// scope string the client asked for (claude.ai asks for "offline_access").
 import Base from "../../layouts/Base.astro";
 import Wordmark from "../../components/Wordmark.astro";
 import { SUPPORT_EMAIL, withBase } from "../../consts";
@@ -76,14 +82,19 @@ const SUPABASE_ANON = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
           <button type="button" data-action="switch" class="font-semibold text-coral-deep underline underline-offset-2">Not you?</button>
         </p>
 
-        <div class="mt-6 rounded-control border border-zinc-200 bg-page p-4">
-          <p class="text-xs font-semibold uppercase tracking-wide text-zinc-500">It will be able to</p>
-          <ul data-field="scopes" class="mt-2 space-y-1.5 text-sm text-zinc-800"></ul>
+        <div class="mt-6 rounded-control border border-zinc-200 bg-page p-4" data-i18n-block>
+          <p data-i18n="title" class="text-xs font-semibold uppercase tracking-wide text-zinc-500">It will be able to</p>
+          <ul class="mt-2 space-y-1.5 text-sm text-zinc-800">
+            <li class="flex gap-2"><span aria-hidden="true" class="text-success">✓</span><span data-i18n="read">Read your applications, New Jobs, CVs and job preferences</span></li>
+            <li class="flex gap-2"><span aria-hidden="true" class="text-success">✓</span><span data-i18n="write">Add applications and New Jobs, update statuses and save notes of its work</span></li>
+            <li class="flex gap-2"><span aria-hidden="true" class="text-success">✓</span><span data-i18n="stay">Stay connected until you disconnect it</span></li>
+          </ul>
         </div>
 
         <p class="mt-4 text-xs leading-relaxed text-zinc-500">
           Only allow apps you trust. After you allow, you'll be sent back to
-          <span data-field="redirect-host" class="font-medium text-zinc-700"></span>. You can revoke access later from the app.
+          <span data-field="redirect-host" class="font-medium text-zinc-700"></span>.
+          <span data-i18n="revoke">You can disconnect it any time in Splander Jobs → Settings → Connect your AI assistant.</span>
         </p>
 
         <div class="mt-6 grid gap-3 sm:grid-cols-2">
@@ -128,11 +139,13 @@ const SUPABASE_ANON = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
   type View = "loading" | "signin" | "consent" | "redirecting" | "error";
 
-  // Plain-English labels for the scopes Supabase's OAuth server issues.
-  const SCOPE_LABELS: Record<string, string> = {
-    openid: "Confirm who you are",
-    email: "See your email address",
-    profile: "See your name and profile picture",
+  // Approved Hebrew for the access list and the disconnect line (OC3–OC4).
+  const HE: Record<string, string> = {
+    title: "הוא יוכל",
+    read: "לקרוא את המועמדויות, המשרות החדשות, קורות החיים והעדפות החיפוש שלכם",
+    write: "להוסיף מועמדויות ומשרות חדשות, לעדכן סטטוסים ולשמור הערות על מה שעשה",
+    stay: "להישאר מחובר עד שתנתקו אותו",
+    revoke: "אפשר לנתק אותו בכל רגע ב-Splander Jobs ← הגדרות ← חיבור העוזר שלכם.",
   };
 
   const root = document.getElementById("consent") as HTMLElement;
@@ -251,17 +264,16 @@ const SUPABASE_ANON = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     } catch {
       field("redirect-host").textContent = data.redirect_uri;
     }
-    const scopes = data.scope.split(/\s+/).filter(Boolean);
-    const list = field("scopes");
-    list.replaceChildren(
-      ...(scopes.length ? scopes : ["(no specific permissions requested)"]).map((s) => {
-        const li = document.createElement("li");
-        li.className = "flex gap-2";
-        li.innerHTML = `<span aria-hidden="true" class="text-success">✓</span>`;
-        li.append(document.createTextNode(SCOPE_LABELS[s] ?? s));
-        return li;
-      }),
-    );
+    if (/^he\b/i.test(navigator.language)) {
+      for (const el of root.querySelectorAll<HTMLElement>("[data-i18n]")) {
+        const he = HE[el.dataset.i18n ?? ""];
+        if (!he) continue;
+        el.textContent = he;
+        el.lang = "he";
+        el.dir = "rtl";
+      }
+      root.querySelector<HTMLElement>("[data-i18n-block]")!.dir = "rtl";
+    }
     show("consent");
 
     const decide = (approve: boolean) => async () => {
