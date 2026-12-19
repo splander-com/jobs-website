@@ -78,9 +78,9 @@ export const JOURNEYS: JourneyContent[] = [
       "A status pill on every job card, and a side panel that keeps every job you save, from Sent CV to Offer.",
     intro:
       "A job search spreads across tabs, job sites and a spreadsheet you forget to update. Splander Jobs puts a status pill on every job you've touched and keeps your whole search in one side panel, so you stop re-reading the same jobs.",
-    metaTitle: "Track job applications on LinkedIn, Indeed, Glassdoor, AllJobs, JobNet, JobFox and Jobify",
+    metaTitle: "Track every job application in one place",
     metaDescription:
-      "A status pill on every job card and one side panel for every application, from Sent CV to Offer. Works on LinkedIn, Indeed, Glassdoor, AllJobs, JobNet, JobFox and Jobify. Free, no account needed.",
+      "A status pill on every job card and one side panel for every application, from Sent CV to Offer, on the job sites you already use. Free, no account needed.",
     heroShot: SHOTS.badges,
     features: [
       {
@@ -124,7 +124,7 @@ export const JOURNEYS: JourneyContent[] = [
       "Applying to the wrong roles costs you time. Splander Jobs compares your CV with each job and shows the required skills you have and the ones you're missing, so you can focus on the jobs that fit.",
     metaTitle: "Free CV match for every job you save",
     metaDescription:
-      "See which required skills your CV has and which are missing, keep up to 10 CVs with rules for which goes where, and score your LinkedIn profile. The CV match is free and runs on your device.",
+      "See which required skills your CV has and which are missing, keep up to 10 CVs, and score your LinkedIn profile. The CV match is free and runs on your device.",
     heroShot: SHOTS.cvFit,
     features: [
       {
@@ -159,9 +159,9 @@ export const JOURNEYS: JourneyContent[] = [
     subtitle: "Autofill for application forms, and optional, read-only Gmail updates that are read on your device.",
     intro:
       "The slowest parts of a job search are typing the same details into every form and checking your inbox for replies. Splander Jobs fills the forms for you. If you choose to connect Gmail, it also moves each application forward when a reply arrives.",
-    metaTitle: "Autofill application forms and get status updates from Gmail",
+    metaTitle: "Autofill job application forms",
     metaDescription:
-      "Autofill your details and CV into application forms such as Greenhouse, Lever, Workable, Comeet and Workday. Connect Gmail if you choose, read-only, and replies update each application. Emails are read on your device.",
+      "Autofill your details and CV into forms like Greenhouse, Lever, Workable, Comeet and Workday. It fills the form and waits for you to review and submit.",
     heroShot: SHOTS.autofill,
     features: [
       {
@@ -204,7 +204,7 @@ export const JOURNEYS: JourneyContent[] = [
     subtitle: "Your recruiter contacts, follow-ups from your own templates, and an option to see if your CV was opened.",
     intro:
       "Jobs come through people. Splander Jobs keeps the recruiters you talk to in one place, helps you write follow-ups in your own words, and can tell you when someone opens your CV.",
-    metaTitle: "Recruiter contacts, follow-up messages and CV open tracking",
+    metaTitle: "Recruiter contacts and follow-up messages",
     metaDescription:
       "Keep your recruiter contacts in one place, draft follow-up messages from your own templates, and turn on CV open tracking to see if your CV was opened. Free.",
     features: [
@@ -240,9 +240,9 @@ export const JOURNEYS: JourneyContent[] = [
     subtitle: "A daily and weekly CV goal, a streak, and a pipeline that shows what's working.",
     intro:
       "A long job search runs on consistency. Splander Jobs gives you a daily and weekly CV goal, a streak to protect, and a pipeline from Sent CV to Offer, so you can see where your search is moving and where it's stuck.",
-    metaTitle: "Daily CV goals, streaks and job search insights",
+    metaTitle: "Daily CV goals and job search insights",
     metaDescription:
-      "Set a daily and weekly CV goal, keep your streak, and follow every application from Sent CV to Offer, with insights from the last 3 months. Free, works without an account.",
+      "Set a daily and weekly CV goal, keep your streak, and follow every application from Sent CV to Offer, with insights from your last 3 months. Free.",
     heroShot: SHOTS.dailyGoal,
     features: [
       {
