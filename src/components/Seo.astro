@@ -28,6 +28,17 @@ const canonicalPath = path ?? Astro.url.pathname;
 const canonical = (origin + withBase(canonicalPath)).replace(/\/$/, "") || origin;
 const ogUrl = origin + withBase(ogImage);
 const fullTitle = canonicalPath === "/" ? title : `${title} · ${SITE_NAME}`;
+
+// WebSite markup lets Google show the site name in results. Home page only.
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: origin + withBase("/"),
+  inLanguage: "en",
+  publisher: { "@type": "Organization", name: "Splander", url: "https://splander.com" },
+};
+const allJsonLd = canonicalPath === "/" && !noindex ? [websiteLd, ...jsonLd] : jsonLd;
 ---
 
 <title>{fullTitle}</title>
@@ -54,7 +65,7 @@ const fullTitle = canonicalPath === "/" ? title : `${title} · ${SITE_NAME}`;
 <meta name="twitter:image:alt" content="Splander Jobs. Your job search co-pilot." />
 
 {
-  jsonLd.map((obj) => (
+  allJsonLd.map((obj) => (
     <script
       is:inline
       type="application/ld+json"
