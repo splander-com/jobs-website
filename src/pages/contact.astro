@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { SUPPORT_EMAIL, withBase } from "../consts";
+---
+
+<Base
+  title="Contact us"
+  description="Questions about Splander Jobs, your account or your data? Send the team a message and we'll reply by email."
+  path="/contact"
+>
+  <section class="bg-chrome text-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-5 lg:py-20">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Contact us</h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-zinc-300">Ask us anything about Splander Jobs. We'll reply by email.</p>
+    </div>
+  </section>
+
+  <Section tone="page">
+    <div class="mx-auto max-w-2xl">
+      <ContactForm />
+      <p class="mt-6 text-center text-sm text-zinc-600">
+        Prefer email? Reach us at <a href={`mailto:${SUPPORT_EMAIL}`} class="font-semibold text-coral-deep underline underline-offset-2">{SUPPORT_EMAIL}</a>.
+        Found a bug or have an idea? <a href={withBase("/feedback")} class="font-semibold text-coral-deep underline underline-offset-2">Share feedback</a>.
+      </p>
+    </div>
+  </Section>
+</Base>

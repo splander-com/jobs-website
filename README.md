@@ -29,7 +29,7 @@ npm run check              # astro type/diagnostics check
 - `src/data/journeys.ts` — all copy for the 5 feature pages (edit here, no layout changes).
 - `src/components/` — `Mark`/`Wordmark`/`Lockup`/`Mascot`/`Moment` (brand-kit art from `public/brand/`), `Seo`,
   `SiteHeader`/`SiteFooter`, section components, `FeedbackForm`, `HeroVideo` (muted autoplay loop, full video with sound on click).
-- `src/pages/` — `index`, `[slug]` (the 5 feature pages), `premium`, `privacy`, `feedback`, `404`,
+- `src/pages/` — `index`, `[slug]` (the 5 feature pages), `premium`, `contact`, `privacy`, `feedback`, `404`,
   the extension's `welcome` (post-install) and `uninstall` (survey) pages, and `oauth/consent`
   (the OAuth consent screen). Those three are noindex and out of the sitemap.
 
@@ -50,6 +50,18 @@ See `.env.example`.
 
 `/uninstall` posts to the same function with category/source `uninstall`, sending the
 reason codes and the install id the extension passes in `?iid=`.
+
+## Lead forms (Splander Hub)
+
+The Premium waitlist (`/premium`, `WaitlistForm.astro`) and Contact us (`/contact`, `ContactForm.astro`) post to
+Splander Hub, which stores each submission as a lead of the Splander jobs product and emails the team. The forms are
+managed in Hub under **Connectors → Website forms**; their public addresses are `HUB_FORMS` in `src/consts.ts`, and
+`src/scripts/hubForm.ts` does the sending. No env vars are needed.
+
+- Hub refuses a field the form doesn't declare, so add a field in Hub first, then here.
+- Hub accepts the forms only from the origins listed on them, so they don't send from Vercel previews.
+- An inline script in `Base.astro` keeps the link's campaign tags in `sessionStorage` for the visit.
+- When a form's fields change, update "Premium waitlist and contact forms" in `src/pages/privacy.astro` and its date.
 
 ## OAuth consent page (`/oauth/consent`)
 
@@ -78,8 +90,8 @@ listing relies on). That file is the single source of truth.
 cp ../jobs/PRIVACY.md src/content/privacy.md
 ```
 
-The build fails if the `_Last updated: YYYY-MM-DD_` line is missing. Only the short
-"This website" section (cookies, the feedback form) lives in `src/pages/privacy.astro`;
+The build fails if the `_Last updated: YYYY-MM-DD_` line is missing. Only the
+"This website" section (cookies, the feedback form, the lead forms) lives in `src/pages/privacy.astro`;
 keep it in step with what `src/components/FeedbackForm.astro` sends.
 
 ## Deploy (Vercel)

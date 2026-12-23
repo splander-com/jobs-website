@@ -1,0 +1,42 @@
+---
+/*
+ * The Premium waitlist. Posts to Splander Hub's "Premium waitlist" lead form (src/scripts/hubForm.ts).
+ * What it sends is described in src/pages/privacy.astro ("This website"): keep the two in step.
+ */
+import { HUB_FORMS, withBase } from "../consts";
+
+const label = "block text-sm font-semibold text-zinc-900";
+const input =
+  "mt-2 w-full rounded-control border border-zinc-300 bg-white px-4 py-3 text-sm outline-none focus:border-coral-deep focus:ring-2 focus:ring-action/30";
+---
+
+<form
+  id="waitlist"
+  class="grid gap-4"
+  data-hub-form
+  data-endpoint={HUB_FORMS.waitlist}
+  data-fields="email name"
+  data-success="You're on the list. We'll email you when Premium opens."
+>
+  <div>
+    <label for="wl-email" class={label}>Email <span class="text-error" aria-hidden="true">*</span></label>
+    <input id="wl-email" name="email" type="email" maxlength="254" autocomplete="email" required class={input} placeholder="you@example.com" />
+  </div>
+  <div>
+    <label for="wl-name" class={label}>Name <span class="font-normal text-zinc-600">(optional)</span></label>
+    <input id="wl-name" name="name" type="text" maxlength="200" autocomplete="name" class={input} />
+  </div>
+  <button
+    type="submit"
+    class="inline-flex w-full items-center justify-center rounded-control bg-action px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-fold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-deep disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    Join the waitlist
+  </button>
+  <p data-status class="text-sm" role="status" aria-live="polite"></p>
+  <p class="text-xs leading-relaxed text-zinc-600">
+    There's no commitment, and you'll get first access when the AI features open. See
+    <a href={withBase("/privacy#website-forms")} class="font-semibold text-coral-deep underline underline-offset-2">what we receive</a>.
+  </p>
+</form>
+
+<script src="../scripts/hubForm.ts"></script>

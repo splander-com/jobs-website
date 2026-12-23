@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import CtaButton from "../components/CtaButton.astro";
 import ChromeGlyph from "../components/ChromeGlyph.astro";
+import WaitlistForm from "../components/WaitlistForm.astro";
 
 // Cloud sync is FREE for signed-in users; Premium = AI features via the waitlist.
 const free = [
@@ -21,7 +22,7 @@ const premium = ["Everything in Free", "AI CV match", "Resume tailoring for each
 
 <Base
   title="Premium"
-  description="Splander Jobs is free, including cloud sync when you sign in. Premium adds AI CV match, resume tailoring and AI-drafted recruiter outreach. Join the waitlist inside the extension."
+  description="Splander Jobs is free, including cloud sync when you sign in. Premium adds AI CV match, resume tailoring and AI-drafted recruiter outreach. Join the waitlist."
   path="/premium"
 >
   <section class="bg-chrome text-white">
@@ -70,9 +71,8 @@ const premium = ["Everything in Free", "AI CV match", "Resume tailoring for each
             ))
           }
         </ul>
-        <div class="mt-8 rounded-control bg-paper p-4 text-sm text-zinc-700">
-          Join the waitlist from the <span class="font-semibold text-zinc-900">Premium</span> tab inside the extension.
-          There's no commitment, and you'll get first access when the AI features open.
+        <div class="mt-8 rounded-control bg-paper p-4 sm:p-5">
+          <WaitlistForm />
         </div>
       </div>
     </div>

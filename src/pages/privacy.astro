@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { SUPPORT_EMAIL } from "../consts";
+import { SUPPORT_EMAIL, withBase } from "../consts";
 // The policy text has ONE source: PRIVACY.md at the root of splander-com/jobs,
 // the file the Chrome Web Store listing relies on. src/content/privacy.md is a
 // verbatim copy of it — refresh the copy whenever PRIVACY.md changes (see
@@ -8,8 +8,13 @@ import { SUPPORT_EMAIL } from "../consts";
 import * as policy from "../content/privacy.md";
 
 const raw = policy.rawContent();
-const updated = raw.match(/_Last updated:\s*(\d{4}-\d{2}-\d{2})_/)?.[1];
-if (!updated) throw new Error("src/content/privacy.md: missing the '_Last updated: YYYY-MM-DD_' line");
+const policyUpdated = raw.match(/_Last updated:\s*(\d{4}-\d{2}-\d{2})_/)?.[1];
+if (!policyUpdated) throw new Error("src/content/privacy.md: missing the '_Last updated: YYYY-MM-DD_' line");
+
+// The "This website" section below is written here, so it has its own date: change it with the section. The page shows
+// the later of the two.
+const WEBSITE_UPDATED = "2026-12-23";
+const updated = policyUpdated > WEBSITE_UPDATED ? policyUpdated : WEBSITE_UPDATED;
 
 // The page renders its own title + date header, so drop the file's <h1> and
 // its date line. Support addresses written as `code` become mailto links.
@@ -46,6 +51,39 @@ const html = (await policy.compiledContent())
           <li>
             <strong>Deleting your feedback.</strong> Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and
             we'll delete your feedback and your email.
+          </li>
+        </ul>
+
+        <h3 id="website-forms" class="scroll-mt-24">Premium waitlist and contact forms</h3>
+        <p>
+          These are the forms on our <a href={withBase("/premium")}>Premium</a> and
+          <a href={withBase("/contact")}>Contact us</a> pages. They send only when you press the button.
+        </p>
+        <ul>
+          <li><strong>What the Premium waitlist sends.</strong> Your email address and, if you add it, your name.</li>
+          <li><strong>What the contact form sends.</strong> Your name, your email address and your message.</li>
+          <li>
+            <strong>What both also send.</strong> The address of the page you sent the form from, and the page that linked
+            you to it (the referrer). If the link that brought you to this site had campaign tags, such as
+            <code>utm_source</code> or <code>gclid</code>, the form sends those tags with the address and referrer of the
+            page you arrived on instead. This tells us which of our links people find us through.
+          </li>
+          <li>
+            <strong>Where the campaign tags wait.</strong> If your link had campaign tags, this site keeps them, with that
+            page's address and referrer, in your browser's sessionStorage (<code>hub_campaign</code>), not in a cookie.
+            Your browser clears them when you close the tab, and they are sent only if you send a form.
+          </li>
+          <li>
+            <strong>Where it lives.</strong> In the database of Splander Hub, our own customer system, hosted in the EU.
+            An email with the same details goes to the Splander team through our email provider, Resend.
+          </li>
+          <li>
+            <strong>What we use it for.</strong> The waitlist: telling you when Premium opens. The contact form:
+            answering you and following up. We don't sell it or use it to target ads.
+          </li>
+          <li>
+            <strong>Deleting it.</strong> Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the address
+            you used and we'll delete what you sent.
           </li>
         </ul>
       </div>

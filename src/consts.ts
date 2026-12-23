@@ -37,6 +37,14 @@ export const CHROME_STORE_URL = `https://chromewebstore.google.com/detail/spland
 export const SUPPORT_EMAIL = "dev@splander.com";
 export const SPLANDER_HOME = "https://splander.com";
 
+// Lead forms in Splander Hub (Connectors → Lead forms, product Splander jobs). The keys are public: they only say
+// which form a submission belongs to. Hub accepts them from jobs.splander.com and localhost:4321, not from previews.
+const HUB_FORMS_API = "https://hub.splander.com/api/forms";
+export const HUB_FORMS = {
+  waitlist: `${HUB_FORMS_API}/lf_124eb5d480c845f7ac1dcfcf58491c19`,
+  contact: `${HUB_FORMS_API}/lf_9b948d1088984790bd5c0ee1696d6900`,
+} as const;
+
 // The five feature pages. Slugs (and so URLs) are kept for SEO; /land is
 // labelled "Goals" (no flying metaphors in copy).
 export const JOURNEY = [

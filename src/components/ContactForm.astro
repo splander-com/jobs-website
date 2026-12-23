@@ -1,0 +1,49 @@
+---
+/*
+ * Contact us. Posts to Splander Hub's "Contact us" lead form (src/scripts/hubForm.ts).
+ * What it sends is described in src/pages/privacy.astro ("This website"): keep the two in step.
+ */
+import { HUB_FORMS, withBase } from "../consts";
+
+const label = "block text-sm font-semibold text-zinc-900";
+const input =
+  "mt-2 w-full rounded-control border border-zinc-300 px-4 py-3 text-sm outline-none focus:border-coral-deep focus:ring-2 focus:ring-action/30";
+---
+
+<form
+  id="contact"
+  class="grid gap-5 rounded-card border border-zinc-200 bg-white p-6 sm:p-8"
+  data-hub-form
+  data-endpoint={HUB_FORMS.contact}
+  data-fields="name email message"
+  data-success="Thanks. We got your message and we'll reply by email."
+>
+  <p class="text-sm text-zinc-600">All fields are required.</p>
+  <div>
+    <label for="ct-name" class={label}>Name</label>
+    <input id="ct-name" name="name" type="text" maxlength="200" autocomplete="name" required class={input} />
+  </div>
+  <div>
+    <label for="ct-email" class={label}>Email</label>
+    <input id="ct-email" name="email" type="email" maxlength="254" autocomplete="email" required class={input} placeholder="you@example.com" />
+  </div>
+  <div>
+    <label for="ct-message" class={label}>Message</label>
+    <textarea id="ct-message" name="message" rows="5" maxlength="5000" required class={input}></textarea>
+  </div>
+  <div class="flex flex-wrap items-center gap-4">
+    <button
+      type="submit"
+      class="inline-flex items-center justify-center rounded-control bg-action px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-fold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-deep disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      Send message
+    </button>
+    <p data-status class="text-sm" role="status" aria-live="polite"></p>
+  </div>
+  <p class="text-xs leading-relaxed text-zinc-600">
+    We use your details to answer you and follow up. See
+    <a href={withBase("/privacy#website-forms")} class="font-semibold text-coral-deep underline underline-offset-2">what we receive</a>.
+  </p>
+</form>
+
+<script src="../scripts/hubForm.ts"></script>
