@@ -1,0 +1,26 @@
+# Managed by splander-infra (starter). The scan itself lives in
+# splander-com/splander-infra/.github/workflows/reusable-gitleaks.yml, so a
+# change there reaches this repo with no copy. Required check: "scan / gitleaks".
+name: gitleaks
+
+on:
+  pull_request:
+  # Direct pushes to main skip PR scanning; feature-branch pushes are already
+  # covered by pull_request, so push is scoped to main only.
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: gitleaks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scan:
+    uses: splander-com/splander-infra/.github/workflows/reusable-gitleaks.yml@main

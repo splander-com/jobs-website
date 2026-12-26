@@ -1,0 +1,34 @@
+# Managed by splander-infra (starter). The steps live in
+# splander-com/splander-infra/.github/workflows/reusable-node-ci.yml; only the
+# settings below are this repo's. Required check: "ci / build-and-test".
+#
+# Cost rules come with it: docs-only PRs pass in seconds, UI tests run only
+# when `ui-paths` matches, database tests only when `db-paths` matches.
+name: CI
+
+on:
+  # PRs only: a push to main re-tests what its PR already tested.
+  pull_request:
+    # ready_for_review: drafts are skipped below, so un-drafting must re-run.
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    if: github.event.pull_request.draft == false
+    uses: splander-com/splander-infra/.github/workflows/reusable-node-ci.yml@main
+    with:
+      node-version: "22"
+      # Uncomment what this repo has. Commands are bash, run from working-directory.
+      # working-directory: .
+      # cache-dependency-path: package-lock.json
+      # ui-paths: '^(src/(components|pages|app)/|playwright\.config)'
+      # ui-tests: npx playwright install --with-deps chromium && npx playwright test --retries=1
+      # db-tests: npx supabase db start && npx supabase test db
