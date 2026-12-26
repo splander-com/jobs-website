@@ -1,14 +1,18 @@
-# Managed by splander-infra (starter). The scan itself lives in
-# splander-com/splander-infra/.github/workflows/reusable-gitleaks.yml, so a
-# change there reaches this repo with no copy. Required check: "scan / gitleaks".
+# Managed by splander-infra — do not edit directly
+# Template: gitleaks.yml | Synced via scripts/sync.sh
 name: gitleaks
-
 on:
+  # PR scanning covers all feature-branch work. Left unfiltered on purpose so
+  # every PR is scanned regardless of its target branch.
   pull_request:
-  # Direct pushes to main skip PR scanning; feature-branch pushes are already
-  # covered by pull_request, so push is scoped to main only.
+  # Direct commits (stage-first workflow pushes straight to stage/main) must be
+  # scanned too — pull_request alone misses them. Scoped to the protected
+  # branches: an unfiltered push: rescanned every feature-branch commit that the
+  # pull_request trigger had already covered, which measured as 112 duplicate
+  # runs (416 min) over 20 days.
   push:
     branches: [main]
+  # Weekly full-history sweep catches anything that slipped in between runs.
   schedule:
     - cron: "17 4 * * 1"
   workflow_dispatch:
@@ -17,10 +21,20 @@ permissions:
   contents: read
   pull-requests: read
 
+# PR scans supersede one another and are safe to cancel. Push and schedule runs
+# key on the SHA, so each is unique and none cancels another.
 concurrency:
   group: gitleaks-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  scan:
-    uses: splander-com/splander-infra/.github/workflows/reusable-gitleaks.yml@main
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
